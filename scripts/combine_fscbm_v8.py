@@ -150,7 +150,7 @@ def train_one_seed(train_X, train_y, test_X, test_y, n_concepts, n_summary, seed
             for bx, by in va_loader:
                 vp.extend(torch.argmax(ev(bx.to(device)), 1).cpu().numpy())
                 vl.extend(by.numpy())
-        vf = f1_score(vl, vp, average="weighted")
+        vf = f1_score(vl, vp, average="macro")
         if vf > best_val:
             best_val = vf; no_imp = 0
             src = ema.module if ema is not None else model
